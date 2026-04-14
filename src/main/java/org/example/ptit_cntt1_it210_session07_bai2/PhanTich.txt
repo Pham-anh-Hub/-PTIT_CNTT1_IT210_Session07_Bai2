@@ -1,0 +1,22 @@
+ --- Phân tích ---
+
+ 1.1.  Việc lặp lại đoạn code model.addAttribute("categories", ...)
+  ở cả 3 hàm GET đang vi phạm nguyên tắc lập trình nổi tiếng nào?
+
+  --> Vi phạm nguyên tắc DRY (Don't Repeat Yourself) - Không được lặp lại logic giống nhau nhiều lần.
+  --> 1 logic bị lặp nữa là: Khởi tạo danh sách category
+
+ 1.2. Nếu sau này nhà hàng mở rộng ra 20 trang
+ giao diện đều cần danh sách "Nhóm món ăn" này, rủi ro về mặt bảo trì code là gì?
+
+ --> Nếu thay đổi danh sách (thêm danh mục mới, đổi tên...)
+     -->  phải sửa 20 chỗ
+     Dễ xảy ra:
+     - Quên sửa
+     - Sửa thiếu
+     - Không đồng bộ dữ liệu giữa các trang
+
+    ==> Hậu quả:
+     Code khó bảo trì
+     Controller phình to
+     Tăng nguy cơ sập hoặc vấn đề dữ liệu
